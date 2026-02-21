@@ -176,10 +176,10 @@ body {
   min-width: 80px;
   max-width: 280px;
   padding: 0.5rem 0.75rem;
-  background: var(--bubble-bg);
-  color: var(--bubble-text);
+  background: var(--person-bg, var(--bubble-bg));
+  color: var(--person-text, var(--bubble-text));
   border-radius: 12px;
-  border: 2px solid var(--bubble-border);
+  border: 2px solid var(--person-border, var(--bubble-border));
   font-size: 0.9rem;
   line-height: 1.3;
   max-height: 7.8em;
@@ -199,7 +199,7 @@ body {
   left: 50%;
   transform: translateX(-50%);
   border: 8px solid transparent;
-  border-top-color: var(--bubble-border);
+  border-top-color: var(--person-border, var(--bubble-border));
 }
 
 .bubble.empty {

@@ -1,5 +1,10 @@
 # Live Speech Bubbles – MVP
 
+## Versioning
+
+- `v0.1`: baseline single-transcript behavior.
+- `v0.2` (current): per-person transcript isolation, per-person bubble colors, eye-safe bubble placement, and speaker assignment that combines voiceprint (F1/F2/F3-style spectral peaks) with lip movement as secondary check.
+
 Camera + face detection + voice detection + speech-to-text, with transcripts shown in a bubble above your head.
 
 ## Prompt & roadmap
@@ -14,15 +19,18 @@ Camera + face detection + voice detection + speech-to-text, with transcripts sho
    npx serve .
    ```
    Or: `python -m http.server 8080`
-2. **Backend** (recommended – for **auto language** and translation):
+2. **Backend** (required for Whisper transcription + AI language detection/translation):
    ```bash
    cd server
    npm install
-   set OPENAI_API_KEY=sk-...   # Windows (or add to server/.env)
+   # Put your key in server/.env:
+   # OPENAI_API_KEY=sk-...
+   # (or use environment variable)
+   set OPENAI_API_KEY=sk-...   # Windows
    # export OPENAI_API_KEY=sk-...   # Mac/Linux
    npm start
    ```
-   The API runs on `http://localhost:3001`. With `OPENAI_API_KEY` set, the app sends **voice to the AI backend**: it transcribes with Whisper, detects language, and if it’s not English returns an English translation. No language setting needed.
+   The API runs on `http://localhost:3001`. With `OPENAI_API_KEY` set, the app sends audio chunks to the backend: it transcribes with Whisper, detects language, and if it’s not English returns an English translation.
 3. Open **Chrome** at the frontend URL (e.g. `http://localhost:3000`).
 4. Optionally choose **Translate to** to show bubbles in another language.
 5. Click **Start camera & mic**, allow camera and microphone. If the backend is up and has an API key, status will say “Speech: AI (auto language)”. Speak in any language; non-English is auto-detected and shown in English (and in “Translate to” language if set). **Detected** shows the detected language.
