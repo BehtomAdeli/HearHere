@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Speech Bubbles</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Live Speech Bubbles</h1>
+      <p class="subtitle">Speak and see your words in a bubble above your head</p>
+      <div class="controls">
+        <button id="btnStart" type="button">Start camera & mic</button>
+        <button id="btnStop" type="button" disabled>Stop</button>
+        <span id="status" class="status">Click "Start" to begin</span>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="video-wrap">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <div id="bubbles" class="bubbles"></div>
+        <div id="placeholder" class="placeholder">
+          <p>Camera and microphone will appear here after you click Start.</p>
+          <p class="hint">Use Chrome for best speech recognition.</p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span id="vadStatus" class="vad-status">Voice: —</span>
+      <span id="sttStatus" class="stt-status">Transcript: —</span>
+    </footer>
+  </div>
+
+  <!-- Face detection: TensorFlow.js + face-api.js (vladmandic fork for TF 2.x) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-core@4.22.0/dist/tf-core.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-converter@4.22.0/dist/tf-converter.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgl@4.22.0/dist/tf-backend-webgl.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.14/dist/face-api.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

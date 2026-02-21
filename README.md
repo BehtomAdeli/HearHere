@@ -1,0 +1,69 @@
+# Live Speech Bubbles – MVP
+
+Camera + face detection + voice detection + speech-to-text, with transcripts shown in a bubble above your head.
+
+## Prompt & roadmap
+
+- **Product prompt**: [PROMPT.md](./PROMPT.md) – what the app should do.
+- **Roadmap**: [ROADMAP.md](./ROADMAP.md) – phases and MVP steps.
+
+## Run the MVP
+
+1. **Frontend** – use a local server (required for camera/mic and face-api models):
+   ```bash
+   npx serve .
+   ```
+   Or: `python -m http.server 8080`
+2. **Backend** (recommended – for **auto language** and translation):
+   ```bash
+   cd server
+   npm install
+   set OPENAI_API_KEY=sk-...   # Windows (or add to server/.env)
+   # export OPENAI_API_KEY=sk-...   # Mac/Linux
+   npm start
+   ```
+   The API runs on `http://localhost:3001`. With `OPENAI_API_KEY` set, the app sends **voice to the AI backend**: it transcribes with Whisper, detects language, and if it’s not English returns an English translation. No language setting needed.
+3. Open **Chrome** at the frontend URL (e.g. `http://localhost:3000`).
+4. Optionally choose **Translate to** to show bubbles in another language.
+5. Click **Start camera & mic**, allow camera and microphone. If the backend is up and has an API key, status will say “Speech: AI (auto language)”. Speak in any language; non-English is auto-detected and shown in English (and in “Translate to” language if set). **Detected** shows the detected language.
+
+## Requirements
+
+- **Chrome** (recommended): full support for Web Speech API and camera/mic.
+- **HTTPS or localhost**: required for `getUserMedia` and Speech Recognition.
+- **Internet connection**: Chrome’s speech recognition sends audio to Google’s servers. If you see “Speech error: network”, check your connection and that firewalls/proxies aren’t blocking Google.
+- Camera and microphone.
+
+## MVP features
+
+| Feature | Implementation |
+|--------|----------------|
+| Video | `getUserMedia` → `<video>` |
+| Face detection | face-api.js (TinyFaceDetector) |
+| Voice detection | Volume-based VAD (AnalyserNode) |
+| Speech-to-text | Web Speech API (`SpeechRecognition`) |
+| Bubbles | Up to **4 people**: one bubble per face; **active speaker** from mouth openness (face landmarks); each person’s dialogue in their own bubble |
+| Language | **Auto**: voice is sent to the AI backend; language is detected and non-English is translated to English. **Translate to**: optional extra translation to another language. |
+| Backend API | `server/`: `POST /api/transcribe` (audio → Whisper + detect + translate to EN), `POST /api/detect-language`, `POST /api/translate`. Requires `OPENAI_API_KEY` for AI transcription and auto language. |
+
+## Project layout
+
+```
+NPC/
+├── PROMPT.md    # Product prompt
+├── ROADMAP.md   # Development roadmap
+├── README.md    # This file
+├── index.html   # App shell
+├── styles.css   # Layout and bubble styling
+├── app.js       # Camera, face detection, VAD, STT, bubbles, language UI
+└── server/      # Optional backend for language detection + translation
+    ├── package.json
+    ├── server.js
+    └── .env.example
+```
+
+## Next steps (see ROADMAP.md)
+
+- Phase 2: Better bubble styling, multiple faces, errors.
+- Phase 3: Multi-speaker (who said what).
+- Phase 4: Deploy, optional cloud STT.
