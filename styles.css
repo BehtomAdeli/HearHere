@@ -217,6 +217,14 @@ body {
   flex-shrink: 0;
 }
 
+.bubble-assistant {
+  background: #263238;
+  border-color: #80cbc4;
+  color: #e0f2f1;
+  font-size: 0.82rem;
+  max-width: 320px;
+}
+
 .footer {
   display: flex;
   justify-content: center;
