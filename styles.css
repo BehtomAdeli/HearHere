@@ -225,6 +225,19 @@ body {
   max-width: 320px;
 }
 
+.debug-tag {
+  position: absolute;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 0.68rem;
+  line-height: 1.2;
+  color: #111;
+  background: rgba(255, 235, 59, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
 .footer {
   display: flex;
   justify-content: center;
